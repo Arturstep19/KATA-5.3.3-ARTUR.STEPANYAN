@@ -4,8 +4,8 @@ const BASE_URL = 'https://api.hh.ru';
 
 export const fetchVacancies = async (params: SearchParams): Promise<VacanciesResponse> => {
   const searchParams = new URLSearchParams({
-    professional_role: '96', 
-    industry: '7', 
+    professional_role: '96',
+    industry: '7',
     per_page: '10',
     page: String(params.page || 0),
   });
@@ -16,7 +16,6 @@ export const fetchVacancies = async (params: SearchParams): Promise<VacanciesRes
   }
 
   if (params.area) {
-    
     let areaCode = '';
     if (params.area === 'Москва') areaCode = '1';
     if (params.area === 'Санкт-Петербург') areaCode = '2';
@@ -26,7 +25,6 @@ export const fetchVacancies = async (params: SearchParams): Promise<VacanciesRes
   }
 
   if (params.skill_set && params.skill_set.length > 0) {
-  
     params.skill_set.forEach(skill => {
       searchParams.append('skill_set', skill);
     });
@@ -36,6 +34,16 @@ export const fetchVacancies = async (params: SearchParams): Promise<VacanciesRes
   
   if (!response.ok) {
     throw new Error(`Ошибка загрузки вакансий: ${response.status}`);
+  }
+
+  return response.json();
+};
+
+export const fetchVacancyById = async (id: string) => {
+  const response = await fetch(`${BASE_URL}/vacancies/${id}`);
+  
+  if (!response.ok) {
+    throw new Error(`Ошибка загрузки вакансии: ${response.status}`);
   }
 
   return response.json();

@@ -1,4 +1,5 @@
 import { Card, Group, Text, Badge, Button, Stack } from '@mantine/core';
+import { Link } from 'react-router-dom';
 import type { Vacancy } from '../../types/vacancy';
 
 interface VacancyCardProps {
@@ -47,7 +48,12 @@ export const VacancyCard = ({ vacancy }: VacancyCardProps) => {
           </Stack>
           
           <Group gap="sm">
-            <Button variant="outline" color="blue">
+            <Button 
+              component={Link} 
+              to={`/vacancies/${vacancy.id}`} 
+              variant="outline" 
+              color="blue"
+            >
               Смотреть вакансию
             </Button>
             <Button 
