@@ -5,22 +5,28 @@ import { useAppDispatch, useAppSelector } from '../store/hooks';
 import { getVacancies, setSearchText, setCity, addSkill, setPage } from '../store/slices/vacanciesSlice';
 import { VacancyCard } from '../components/VacancyCard/VacancyCard';
 import { SkillsFilter } from '../components/SkillsFilter/SkillsFilter';
-import { CitySelect } from '../components/CitySelect/CitySelect';
 import { SearchInput } from '../components/SearchInput/SearchInput';
 
-export const VacancyList = () => {
+interface VacancyListProps {
+  city: string;
+}
+
+export const VacancyList = ({ city }: VacancyListProps) => {
   const dispatch = useAppDispatch();
   const [searchParams, setSearchParams] = useSearchParams();
   const { vacancies, loading, error, searchParams: stateParams, totalPages, currentPage } = 
     useAppSelector((state) => state.vacancies);
 
+  // Устанавливаем город из пропсов
+  useEffect(() => {
+    dispatch(setCity(city));
+  }, [city, dispatch]);
+
   useEffect(() => {
     const urlSearch = searchParams.get('search') || '';
-    const urlCity = searchParams.get('city') || '';
     const urlSkills = searchParams.get('skills')?.split(',').filter(Boolean) || [];
 
     if (urlSearch) dispatch(setSearchText(urlSearch));
-    if (urlCity) dispatch(setCity(urlCity));
     
     urlSkills.forEach(skill => {
       if (!stateParams.skill_set?.includes(skill)) {
@@ -63,7 +69,6 @@ export const VacancyList = () => {
             <Stack gap="lg">
               <Text fw={500} size="lg">Фильтры</Text>
               <SkillsFilter />
-              <CitySelect />
             </Stack>
           </Paper>
         </Grid.Col>
