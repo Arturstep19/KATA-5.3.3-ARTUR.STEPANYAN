@@ -4,5 +4,5 @@ import react from '@vitejs/plugin-react';
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: process.env.NODE_ENV === 'production' ? '/KATA-5.2.9-ARTUR.STEPANYAN/' : '/',
+  base: process.env.NODE_ENV === 'production' ? '/KATA-5.3.3-ARTUR.STEPANYAN/' : '/',
 });

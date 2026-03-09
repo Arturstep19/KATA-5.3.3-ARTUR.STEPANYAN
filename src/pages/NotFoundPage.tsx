@@ -1,7 +1,7 @@
 import { Container, Title, Text, Button, Paper, Stack } from '@mantine/core';
 import { useNavigate } from 'react-router-dom';
 
-export const NotFoundPage = () => {
+const NotFoundPage = () => {
   const navigate = useNavigate();
 
   return (
@@ -17,7 +17,7 @@ export const NotFoundPage = () => {
           </Text>
           
           <Button 
-            onClick={() => navigate('/')} 
+            onClick={() => navigate('/vacancies/moscow')} 
             color="blue"
             size="lg"
           >
@@ -28,3 +28,5 @@ export const NotFoundPage = () => {
     </Container>
   );
 };
+
+export default NotFoundPage;

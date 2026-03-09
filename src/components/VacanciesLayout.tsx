@@ -1,18 +1,18 @@
+import { Outlet, useLocation } from 'react-router-dom';
 import { Tabs } from '@mantine/core';
-import { Outlet, useNavigate, useLocation } from 'react-router-dom';
-import { Container } from '@mantine/core';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
-export const VacanciesLayout = () => {
+const VacanciesLayout = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  
-  const getActiveTab = () => {
-    if (location.pathname.includes('/moscow')) return 'moscow';
-    if (location.pathname.includes('/petersburg')) return 'petersburg';
-    return 'moscow'; 
-  };
+  const [activeTab, setActiveTab] = useState<string | null>('moscow');
+
+  const isListPage = location.pathname === '/vacancies/moscow' || 
+                     location.pathname === '/vacancies/petersburg';
 
   const handleTabChange = (value: string | null) => {
+    setActiveTab(value);
     if (value === 'moscow') {
       navigate('/vacancies/moscow');
     } else if (value === 'petersburg') {
@@ -21,21 +21,21 @@ export const VacanciesLayout = () => {
   };
 
   return (
-    <Container size="lg" py="xl">
-      <Tabs value={getActiveTab()} onChange={handleTabChange}>
-        <Tabs.List>
-          <Tabs.Tab value="moscow">Москва</Tabs.Tab>
-          <Tabs.Tab value="petersburg">Санкт-Петербург</Tabs.Tab>
-        </Tabs.List>
-
-        <Tabs.Panel value="moscow" pt="xl">
-          <Outlet />
-        </Tabs.Panel>
-
-        <Tabs.Panel value="petersburg" pt="xl">
-          <Outlet />
-        </Tabs.Panel>
-      </Tabs>
-    </Container>
+    <>
+      {isListPage && (
+        <Tabs value={activeTab} onChange={handleTabChange}>
+          <Tabs.List>
+            <Tabs.Tab value="moscow">Москва</Tabs.Tab>
+            <Tabs.Tab value="petersburg">Санкт-Петербург</Tabs.Tab>
+          </Tabs.List>
+        </Tabs>
+      )}
+      
+      <div style={{ marginTop: isListPage ? '20px' : '0' }}>
+        <Outlet />
+      </div>
+    </>
   );
 };
+
+export default VacanciesLayout;

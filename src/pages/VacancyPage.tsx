@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Container, Title, Text, Paper, Group, Badge, Button, Loader, Stack } from '@mantine/core';
 import { fetchVacancyById } from '../api/hhApi';
-import { Header } from '../components/Header/Header';
 
 interface Vacancy {
   id: string;
@@ -19,7 +18,7 @@ interface Vacancy {
   alternate_url: string;
 }
 
-export const VacancyPage = () => {
+const VacancyPage = () => {
   const { id } = useParams<{ id: string }>();
   const [vacancy, setVacancy] = useState<Vacancy | null>(null);
   const [loading, setLoading] = useState(true);
@@ -62,7 +61,6 @@ export const VacancyPage = () => {
 
   return (
     <>
-      <Header />
       <Container size="lg" py="xl">
         <Paper shadow="xs" p="xl" withBorder>
           <Stack gap="lg">
@@ -123,10 +121,12 @@ export const VacancyPage = () => {
               Откликнуться на hh.ru
             </Button>
 
-            <Link to="/">← Вернуться к списку вакансий</Link>
+            <Link to="/vacancies/moscow">← Вернуться к списку вакансий</Link>
           </Stack>
         </Paper>
       </Container>
     </>
   );
 };
+
+export default VacancyPage;

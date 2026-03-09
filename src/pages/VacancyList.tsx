@@ -2,24 +2,19 @@ import { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Container, Title, Grid, Paper, Stack, Loader, Text, Pagination } from '@mantine/core';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
-import { getVacancies, setSearchText, setCity, addSkill, setPage } from '../store/slices/vacanciesSlice';
+import { getVacancies, setSearchText, addSkill, setPage } from '../store/slices/vacanciesSlice';
 import { VacancyCard } from '../components/VacancyCard/VacancyCard';
 import { SkillsFilter } from '../components/SkillsFilter/SkillsFilter';
 import { SearchInput } from '../components/SearchInput/SearchInput';
 
-interface VacancyListProps {
-  city: string;
-}
-
-export const VacancyList = ({ city }: VacancyListProps) => {
+const VacancyList = ({ city }: { city: string }) => {
   const dispatch = useAppDispatch();
   const [searchParams, setSearchParams] = useSearchParams();
   const { vacancies, loading, error, searchParams: stateParams, totalPages, currentPage } = 
     useAppSelector((state) => state.vacancies);
 
-  // Устанавливаем город из пропсов
   useEffect(() => {
-    dispatch(setCity(city));
+    dispatch(setSearchText(''));
   }, [city, dispatch]);
 
   useEffect(() => {
@@ -39,7 +34,6 @@ export const VacancyList = ({ city }: VacancyListProps) => {
     const params: Record<string, string> = {};
     
     if (stateParams.text) params.search = String(stateParams.text);
-    if (stateParams.area && stateParams.area !== 'Все') params.city = String(stateParams.area);
     if (stateParams.skill_set?.length) params.skills = stateParams.skill_set.join(',');
     
     setSearchParams(params);
@@ -108,3 +102,5 @@ export const VacancyList = ({ city }: VacancyListProps) => {
     </Container>
   );
 };
+
+export default VacancyList;
